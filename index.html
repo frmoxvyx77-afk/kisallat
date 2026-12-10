@@ -35,6 +35,10 @@
         
     </style>
     <script>
+        // Gilbert inkább így csinálná......
+        let tomb = [];
+        let index = 0;
+        
         async function start() {
             let resp = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
             tomb = await resp.json();
@@ -42,13 +46,14 @@
             document.getElementById("kep").innerHTML = `<img src="${tomb[0].kep}" id="kep">`;
             document.getElementById("terulet").innerHTML = tomb[0].leiras;
         }
-        let index = 0;
+        
 
         function kovetkezo() {
             if (index < tomb.length-1) {
                 index++;
                 document.getElementById("kep").innerHTML = `<img src="${tomb[index].kep}" id="kep">`;
                 document.getElementById("terulet").innerHTML = tomb[index].leiras;
+                console.log(index);
             }
         }
 
@@ -57,6 +62,7 @@
                 index--;
                 document.getElementById("kep").innerHTML = `<img src="${tomb[index].kep}" id="kep">`;
                 document.getElementById("terulet").innerHTML = tomb[index].leiras;
+                console.log("csiga");
             }
         }
     </script>
