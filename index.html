@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisállat</title>
+    <style>
+        body {
+            background-color: mediumspringgreen;
+        }
+        #doboz {
+            width: 550px;
+            margin: 0px auto;
+        }
+        #kepek {
+            display: flex;
+        }
+        #kep {
+            width: 300px; height: 200px;
+            border: 1px solid black;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px black;
+        }
+        #terulet {
+            width: 500px;
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 10px; margin: 10px;
+        }
+        #kovetkezo:hover, #elozo:hover {
+            opacity: 0.9;
+            cursor: pointer;
+        }
+        
+    </style>
+    <script>
+        async function start() {
+            let resp = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
+            tomb = await resp.json();
+            console.log(tomb);
+            document.getElementById("kep").innerHTML = `<img src="${tomb[0].kep}" id="kep">`;
+            document.getElementById("terulet").innerHTML = tomb[0].leiras;
+        }
+        let index = 0;
+
+        function kovetkezo() {
+            if (index < tomb.length-1) {
+                index++;
+                document.getElementById("kep").innerHTML = `<img src="${tomb[index].kep}" id="kep">`;
+                document.getElementById("terulet").innerHTML = tomb[index].leiras;
+            }
+        }
+
+        function elozo() {
+            if (index > 0) {
+                index--;
+                document.getElementById("kep").innerHTML = `<img src="${tomb[index].kep}" id="kep">`;
+                document.getElementById("terulet").innerHTML = tomb[index].leiras;
+            }
+        }
+    </script>
+</head>
+<body onload="start();">
+    
+    <div id="doboz">
+        <div id="kepek">
+            <div id="kep"></div>
+            <div>
+                <img src="kovetkezo.png" id="kovetkezo" onclick="kovetkezo();"><br>
+                <img src="elozo.png" id="elozo" onclick="elozo();">
+            </div>
+            
+        </div>
+        
+        
+        <div id="terulet"></div>
+    </div>
+
+</body>
+</html>
